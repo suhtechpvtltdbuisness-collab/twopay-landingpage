@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+html {
+  scroll-behavior: smooth;
+}
+
+@keyframes scrollSlow {
+  0% {
+    transform: translate(0);
+  }
+  to {
+    transform: translate(-50%);
+  }
+}
+
+@keyframes scrollReverse {
+  0% {
+    transform: translate(-50%);
+  }
+  to {
+    transform: translate(0);
+  }
+}
+
+.animate-scroll-slow {
+  animation: 30s linear infinite scrollSlow;
+}
+
+.animate-scroll-reverse {
+  animation: 30s linear infinite scrollReverse;
+}
+
+@media (max-width: 768px) {
+  .animate-scroll-slow,
+  .animate-scroll-reverse {
+    animation-duration: 60s;
+  }
+}
+
+button {
+  cursor: pointer;
+}
+
+.modal-desktop {
+  animation: 0.3s ease-out scaleIn;
+}
+
+.modal-mobile {
+  animation: 0.35s ease-out slideUp;
+}
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgb(0 0 0 / 0.5);
+  backdrop-filter: blur(4px);
+  animation: 0.3s ease-out fadeIn;
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.95) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  0% {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
