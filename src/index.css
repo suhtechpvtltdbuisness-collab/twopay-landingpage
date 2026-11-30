@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Brand tokens — use as bg-navy, text-amber, border-brand-orange, etc. */
+/* Brand colours — use as bg-navy, text-amber, border-brand-orange, etc. */
 @theme {
   --color-navy: #0b2545;
   --color-navy-light: #13315c;
@@ -15,5 +15,5 @@ html {
 }
 
 body {
-  @apply bg-slate-50 font-sans text-slate-800 antialiased;
+  @apply font-sans text-slate-800 antialiased;
 }

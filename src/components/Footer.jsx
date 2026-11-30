@@ -1,81 +1,66 @@
-import { Mail, MapPin, Phone } from "lucide-react";
-import { COMPANY_INFO } from "../constants/companyInfo";
+import { Facebook, Instagram, Youtube, Linkedin } from "lucide-react";
+import Logo from "./Logo";
 
-const QUICK_LINKS = [
-  { href: "#about", label: "About Us" },
-  { href: "#services", label: "Services" },
-  { href: "#refund", label: "Refund & Cancellation" },
-  { href: "#terms", label: "Terms & Conditions" },
-  {
-    href: "https://admin.twopay.info",
-    label: "Login Portal",
-    external: true,
-  },
+const LINKS = [
+  "About Us",
+  "Flights",
+  "Bus Booking",
+  "Bills & Utilities",
+  "Contact Us",
+  "Help Center",
+  "Privacy Policy",
+  "Terms & Conditions",
+  "Refund Policy",
+];
+
+// Put your real profile URLs here
+const SOCIALS = [
+  { icon: Facebook, href: "#", label: "Facebook", bg: "bg-[#1877f2]" },
+  { icon: Instagram, href: "#", label: "Instagram", bg: "bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7]" },
+  { icon: Youtube, href: "#", label: "YouTube", bg: "bg-[#ff0000]" },
+  { icon: Linkedin, href: "#", label: "LinkedIn", bg: "bg-[#0a66c2]" },
 ];
 
 export default function Footer() {
   return (
-    <footer className="bg-[#e6f4ea] border-t border-[#2FA01C]/20 mt-20">
-      <div className="max-w-7xl mx-auto px-6 py-14 grid md:grid-cols-3 gap-10">
-        <div>
-          <h3 className="text-xl font-semibold text-[#1c3b22] mb-4">TwoPay</h3>
-          <p className="text-gray-600 leading-relaxed text-sm">
-            Delivering secure, scalable, and reliable travel booking services
-            for Retailers and Customers across India.
-          </p>
-          <div className="text-gray-600 leading-relaxed text-sm mt-2">
-            <p>
-              <b>CIN No:</b> {COMPANY_INFO.cin}
-            </p>
-            <p>
-              <b>GST No:</b> {COMPANY_INFO.gst}
-            </p>
-          </div>
+    <footer className="relative overflow-hidden bg-navy text-white">
+      <div className="mx-auto flex max-w-7xl flex-col items-center gap-6 px-4 py-6 sm:px-8 lg:flex-row">
+        <div className="rounded-lg bg-white/5 px-3 py-2">
+          <Logo light />
         </div>
 
-        <div>
-          <h4 className="text-lg font-semibold text-[#1c3b22] mb-4">
-            Quick Links
-          </h4>
-          <ul className="space-y-3 text-sm text-gray-600">
-            {QUICK_LINKS.map((link) => (
-              <li key={link.label}>
-                <a
-                  href={link.href}
-                  {...(link.external
-                    ? { target: "_blank", rel: "noopener noreferrer" }
-                    : {})}
-                  className="hover:text-[#2FA01C] transition"
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <nav className="flex flex-wrap justify-center gap-x-1 gap-y-2 text-xs lg:border-l lg:border-white/30 lg:pl-6">
+          {LINKS.map((l, i) => (
+            <span key={l} className="flex items-center">
+              <a href="#" className="px-2 text-white/90 hover:text-amber">
+                {l}
+              </a>
+              {i < LINKS.length - 1 && <span className="text-white/40">|</span>}
+            </span>
+          ))}
+        </nav>
 
-        <div>
-          <h4 className="text-lg font-semibold text-[#1c3b22] mb-4">Contact</h4>
-          <div className="space-y-3 text-sm text-gray-600">
-            <div className="flex items-center gap-3">
-              <Mail size={16} className="text-[#2FA01C]" />
-              {COMPANY_INFO.email}
-            </div>
-            <div className="flex items-center gap-3">
-              <Phone size={16} className="text-[#2FA01C]" />
-              {COMPANY_INFO.showPhoneNo}
-            </div>
-            <div className="flex items-center gap-3">
-              <MapPin size={16} className="text-[#2FA01C] shrink-0" />
-              {COMPANY_INFO.address}
-            </div>
-          </div>
+        <div className="flex gap-3 lg:ml-auto lg:border-l lg:border-white/30 lg:pl-6">
+          {SOCIALS.map(({ icon: Icon, href, label, bg }) => (
+            <a
+              key={label}
+              href={href}
+              aria-label={label}
+              className={`grid h-9 w-9 place-items-center rounded-full ${bg} transition hover:scale-110`}
+            >
+              <Icon size={18} />
+            </a>
+          ))}
         </div>
       </div>
 
-      <div className="border-t border-[#2FA01C]/10 py-6 text-center text-sm text-gray-600">
-        © {new Date().getFullYear()} TwoPay. All Rights Reserved.
+      <div className="border-t border-white/10 py-3 text-center text-xs text-white/70">
+        © {new Date().getFullYear()} TwoPay Private Limited. All Rights Reserved.
       </div>
+
+      {/* Orange/green diagonal accent, bottom-right */}
+      <div className="pointer-events-none absolute -bottom-6 -right-10 h-14 w-56 -rotate-12 bg-brand-orange" />
+      <div className="pointer-events-none absolute -bottom-10 -right-6 h-14 w-48 -rotate-12 bg-brand-green" />
     </footer>
   );
 }

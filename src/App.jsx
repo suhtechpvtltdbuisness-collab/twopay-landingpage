@@ -1,5 +1,7 @@
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
+import PopularDestinations from "./components/PopularDestinations";
+import Features from "./components/Features";
 import Services from "./components/Services";
 import About from "./components/About";
 import Roles from "./components/Roles";
@@ -14,6 +16,8 @@ export default function App() {
       <div className="grow">
         <Navbar />
         <Hero />
+        <PopularDestinations />
+        <Features />
         <Services />
         <About />
         <Roles />
