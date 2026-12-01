@@ -33,7 +33,7 @@ const KEY_POINTS = [
 
 export default function RefundPolicy() {
   return (
-    <section id="refund" className="bg-white py-20 md:py-24">
+    <section id="refund" className="bg-[#eef4fb] py-20 md:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
         <SectionHeading
           label="Policy"

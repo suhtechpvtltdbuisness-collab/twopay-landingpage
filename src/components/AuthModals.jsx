@@ -1,76 +1,107 @@
-import { useId } from "react";
+import { useEffect, useId, useState } from "react";
+import { Store, User, ArrowRight } from "lucide-react";
 import Modal from "./Modal";
 
-const AUTH_MODALS = {
-  signup: {
-    title: "Sign Up to Continue",
-    subtitle:
-      "Create your account to access secure services, manage transactions, and grow with our platform.",
-    // retailerHref: "https://admin.twopay.info/Views/Accounts/Inquirytwopay",
-    retailerLabel: "Sign Up as Retailer",
-    // customerHref: "https://customertwopay.in",
-    customerLabel: "Sign Up as Customer",
-    footer: "It only takes a minute to get started.",
-  },
+// 👉 Saare Login aur Sign Up buttons is link par jaate hain — badalna ho to sirf yahan badaliye
+const SITE_URL = "https://airline-forntend.vercel.app/";
+
+const LINKS = {
+  login: { retailer: SITE_URL, customer: SITE_URL },
+  signup: { retailer: SITE_URL, customer: SITE_URL },
+};
+
+const TEXT = {
   login: {
     title: "Welcome Back",
-    subtitle:
-      "Login to continue managing your services and transactions seamlessly.",
-    // retailerHref: "https://admin.twopay.info",
-    retailerLabel: "Login as Retailer",
-    // customerHref: "https://customertwopay.in",
-    customerLabel: "Login as Customer",
-    footer: "Don’t have an account? Sign up in seconds.",
+    subtitle: "Login to continue managing your services and transactions seamlessly.",
+    retailer: "Login as Retailer",
+    customer: "Login as Customer",
+  },
+  signup: {
+    title: "Create your account",
+    subtitle: "Sign up to access secure services, manage transactions, and grow with our platform.",
+    retailer: "Sign Up as Retailer",
+    customer: "Sign Up as Customer",
   },
 };
 
-function AuthModalContent({ config, titleId }) {
-  return (
-    <div className="text-center space-y-4">
-      <h2 id={titleId} className="text-2xl font-bold text-gray-900">
-        {config.title}
-      </h2>
-      <p className="text-gray-600 text-sm leading-relaxed max-w-md mx-auto">
-        {config.subtitle}
-      </p>
-      <div className="border-t border-gray-200 my-4" />
-      <div className="space-y-3">
-        <a
-          href={config.retailerHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="block w-full py-3 rounded-xl text-[#2FA01C] bg-[#e6f4ea] font-medium hover:bg-[#cef1ca] transition"
-        >
-          {config.retailerLabel}
-        </a>
-        <a
-          href={config.customerHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="block w-full py-3 rounded-xl bg-[#FA9801] text-white font-medium hover:bg-[#E58C00] transition"
-        >
-          {config.customerLabel}
-        </a>
-      </div>
-      <p className="text-xs text-gray-500 pt-2">{config.footer}</p>
-    </div>
-  );
-}
-
-export function SignUpModal({ isShow, onClose }) {
-  const titleId = useId();
-  return (
-    <Modal isShow={isShow} onClose={onClose} titleId={titleId}>
-      <AuthModalContent config={AUTH_MODALS.signup} titleId={titleId} />
-    </Modal>
-  );
-}
-
+// Ek hi popup — andar "Login" aur "Sign Up" ke do tab
 export function LoginModal({ isOpen, onClose }) {
   const titleId = useId();
+  const [tab, setTab] = useState("login");
+
+  // Har baar popup khulne par "Login" tab se shuru ho
+  useEffect(() => {
+    if (isOpen) setTab("login");
+  }, [isOpen]);
+
+  const t = TEXT[tab];
+
   return (
     <Modal isShow={isOpen} onClose={onClose} titleId={titleId}>
-      <AuthModalContent config={AUTH_MODALS.login} titleId={titleId} />
+      <div className="space-y-5 text-center">
+        {/* Login | Sign Up tabs */}
+        <div className="mx-auto grid max-w-xs grid-cols-2 rounded-full bg-white/10 p-1">
+          {[
+            ["login", "Login"],
+            ["signup", "Sign Up"],
+          ].map(([id, label]) => (
+            <button
+              key={id}
+              type="button"
+              onClick={() => setTab(id)}
+              className={`rounded-full py-2 text-sm font-bold transition ${
+                tab === id ? "bg-amber text-navy shadow" : "text-white/80 hover:text-white"
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+
+        <div>
+          <h2 id={titleId} className="text-2xl font-extrabold text-white">
+            {t.title}
+          </h2>
+          <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-white/70">{t.subtitle}</p>
+          <span className="mx-auto mt-4 block h-1.5 w-14 rounded-full bg-amber" />
+        </div>
+
+        <div className="space-y-3">
+          <a
+            href={LINKS[tab].retailer}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-amber py-3.5 font-bold text-navy shadow-lg transition hover:brightness-95"
+          >
+            <Store size={18} /> {t.retailer} <ArrowRight size={16} />
+          </a>
+          <a
+            href={LINKS[tab].customer}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex w-full items-center justify-center gap-2 rounded-xl border-2 border-amber py-3 font-bold text-white transition hover:bg-amber hover:text-navy"
+          >
+            <User size={18} /> {t.customer} <ArrowRight size={16} />
+          </a>
+        </div>
+
+        <p className="text-xs text-white/60">
+          {tab === "login" ? "Don’t have an account? " : "Already have an account? "}
+          <button
+            type="button"
+            onClick={() => setTab(tab === "login" ? "signup" : "login")}
+            className="font-bold text-amber hover:underline"
+          >
+            {tab === "login" ? "Sign Up" : "Login"}
+          </button>
+        </p>
+      </div>
     </Modal>
   );
+}
+
+// Purane code ke liye (agar kahin SignUpModal use ho raha ho)
+export function SignUpModal(props) {
+  return <LoginModal isOpen={props.isShow} onClose={props.onClose} />;
 }

@@ -6,21 +6,21 @@ const ROLES = [
     title: "Retailer",
     desc: "Access flight and bus booking services with real-time fares, transparent commissions, and instant payout settlements.",
     icon: Store,
-    // href: "https://admin.twopay.info/Views/Accounts/Inquirytwopay",
+    href: "https://admin.twopay.info/Views/Accounts/Inquirytwopay",
     cta: "Become a Retailer",
   },
   {
     title: "Customer",
     desc: "Book flights and buses securely, receive instant e-tickets, and manage cancellations effortlessly from a single account.",
     icon: User,
-    // href: "https://customertwopay.in",
+    href: "https://customertwopay.in",
     cta: "Start Booking",
   },
 ];
 
 export default function Roles() {
   return (
-    <section className="bg-[#eef3f9] py-20 md:py-24">
+    <section className="bg-[#e1ebf7] py-20 md:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
         <SectionHeading label="Who it's for" title="Structured Access for" highlight="Every Role" />
 

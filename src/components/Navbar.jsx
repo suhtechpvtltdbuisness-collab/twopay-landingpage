@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import Logo from "./Logo";
-import { LoginModal, SignUpModal } from "./AuthModals";
+import { LoginModal } from "./AuthModals";
 
 // Ye links page ke sections par le jaate hain (same as twopay.info)
 const LINKS = [
@@ -15,15 +15,11 @@ const LINKS = [
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [showLogin, setShowLogin] = useState(false);
-  const [showSignUp, setShowSignUp] = useState(false);
 
+  // Login dabane par popup khulta hai (andar Login aur Sign Up dono tab hain)
   const openLogin = () => {
     setOpen(false);
     setShowLogin(true);
-  };
-  const openSignUp = () => {
-    setOpen(false);
-    setShowSignUp(true);
   };
 
   return (
@@ -41,21 +37,14 @@ export default function Navbar() {
             ))}
           </nav>
 
-          {/* Desktop buttons */}
+          {/* Desktop button */}
           <div className="hidden items-center gap-3 lg:flex">
             <button
               type="button"
               onClick={openLogin}
-              className="rounded-xl border-2 border-amber px-5 py-2 text-sm font-bold text-white transition hover:bg-amber hover:text-navy"
+              className="rounded-xl bg-amber px-6 py-2.5 text-sm font-bold text-navy shadow-lg transition hover:brightness-95"
             >
               Login
-            </button>
-            <button
-              type="button"
-              onClick={openSignUp}
-              className="rounded-xl bg-amber px-5 py-2.5 text-sm font-bold text-navy shadow-lg transition hover:brightness-95"
-            >
-              Sign Up
             </button>
           </div>
 
@@ -84,12 +73,9 @@ export default function Navbar() {
                 {label}
               </a>
             ))}
-            <div className="mt-2 grid grid-cols-2 gap-3">
-              <button type="button" onClick={openLogin} className="rounded-xl border-2 border-amber py-2 font-bold text-white">
+            <div className="mt-2">
+              <button type="button" onClick={openLogin} className="w-full rounded-xl bg-amber py-2.5 font-bold text-navy">
                 Login
-              </button>
-              <button type="button" onClick={openSignUp} className="rounded-xl bg-amber py-2 font-bold text-navy">
-                Sign Up
               </button>
             </div>
           </nav>
@@ -97,7 +83,6 @@ export default function Navbar() {
       </header>
 
       <LoginModal isOpen={showLogin} onClose={() => setShowLogin(false)} />
-      <SignUpModal isShow={showSignUp} onClose={() => setShowSignUp(false)} />
     </>
   );
 }

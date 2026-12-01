@@ -17,16 +17,17 @@ export default function Hero() {
         <div className="absolute inset-0 bg-navy/50 md:hidden" />
 
         <div className="relative mx-auto max-w-7xl px-4 pb-32 pt-12 sm:px-8 md:pb-44 md:pt-16">
-          <h1 className="text-5xl font-extrabold leading-tight text-white md:text-7xl">
-            Go further.
+          {/* Tagline */}
+          <h1 className="text-4xl font-extrabold leading-tight text-white sm:text-5xl md:text-7xl">
+            Travel smarter.
             <br />
             <span className="relative inline-block text-amber">
-              Travel better.
+              Pay faster.
               <span className="absolute -bottom-1 left-0 h-1.5 w-1/3 rounded-full bg-amber" />
             </span>
           </h1>
-          <p className="mt-6 max-w-sm text-lg text-white/90">
-            Book travel and take care of your bills and recharges — all in one place.
+          <p className="mt-6 max-w-md text-base text-white/90 sm:text-lg">
+            Flights, buses, bills and recharges — one TwoPay account for every journey.
           </p>
           <a
             href="#destinations"
@@ -36,13 +37,14 @@ export default function Hero() {
           </a>
         </div>
 
+        {/* Neeche curve (page ke background rang mein) + orange patti */}
         <svg
           className="absolute bottom-0 left-0 h-20 w-full md:h-28"
           viewBox="0 0 1440 120"
           preserveAspectRatio="none"
           aria-hidden="true"
         >
-          <path d="M0 96 C 260 120 520 118 780 100 C 1040 82 1260 40 1440 0 L1440 120 L0 120 Z" fill="#ffffff" />
+          <path d="M0 96 C 260 120 520 118 780 100 C 1040 82 1260 40 1440 0 L1440 120 L0 120 Z" fill="#eef4fb" />
           <path d="M0 78 C 140 96 260 104 380 104 C 260 112 120 112 0 106 Z" fill="#f7931e" />
         </svg>
       </div>

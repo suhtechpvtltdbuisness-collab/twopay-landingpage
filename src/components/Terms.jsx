@@ -2,14 +2,26 @@ import { FileText, Lock, ShieldCheck } from "lucide-react";
 import SectionHeading from "./SectionHeading";
 
 const TERMS_CARDS = [
-  { icon: ShieldCheck, title: "Regulatory Compliance", desc: "All services operate under applicable travel and digital transaction regulations in India." },
-  { icon: Lock, title: "Data Security", desc: "User data and booking transactions are protected with industry-grade encryption and secure protocols." },
-  { icon: FileText, title: "Platform Usage Policy", desc: "Users must comply with operational guidelines, anti-fraud measures, and responsible usage standards." },
+  {
+    icon: ShieldCheck,
+    title: "Regulatory Compliance",
+    desc: "All services operate under applicable travel and digital transaction regulations in India.",
+  },
+  {
+    icon: Lock,
+    title: "Data Security",
+    desc: "User data and booking transactions are protected with industry-grade encryption and secure protocols.",
+  },
+  {
+    icon: FileText,
+    title: "Platform Usage Policy",
+    desc: "Users must comply with operational guidelines, anti-fraud measures, and responsible usage standards.",
+  },
 ];
 
 export default function Terms() {
   return (
-    <section id="terms" className="bg-[#eef3f9] py-20 md:py-24">
+    <section id="terms" className="bg-[#e1ebf7] py-20 md:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
         <SectionHeading label="Trust" title="Compliance &" highlight="Terms of Service" />
 
@@ -29,8 +41,8 @@ export default function Terms() {
         </div>
 
         <p className="mx-auto mt-10 max-w-3xl text-center leading-relaxed text-slate-600">
-          By accessing or using our platform, you agree to abide by our operational policies, booking
-          terms, and refund &amp; cancellation policy. Continued usage constitutes acceptance of these terms.
+          By accessing or using our platform, you agree to abide by our operational policies, booking terms, and refund
+          &amp; cancellation policy. Continued usage constitutes acceptance of these terms.
         </p>
       </div>
     </section>

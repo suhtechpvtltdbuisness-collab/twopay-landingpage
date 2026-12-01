@@ -25,7 +25,7 @@ const CARDS = [
 
 export default function Contact() {
   return (
-    <section id="contact" className="bg-white py-20 md:py-24">
+    <section id="contact" className="bg-[#eef4fb] py-20 md:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
         <SectionHeading
           label="Contact"
