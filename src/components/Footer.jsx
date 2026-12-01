@@ -37,9 +37,7 @@ export default function Footer() {
       {/* Top: company info, quick links, contact */}
       <div className="mx-auto grid max-w-7xl gap-10 px-4 pb-10 pt-14 sm:px-8 md:grid-cols-3">
         <div>
-          <h3 className="text-xl font-extrabold">
-            Two<span className="text-amber">Pay</span>
-          </h3>
+          <Logo className="h-16" />
           <p className="mt-3 text-sm leading-relaxed text-white/70">
             Delivering secure, scalable, and reliable travel booking services for Retailers and
             Customers across India.
