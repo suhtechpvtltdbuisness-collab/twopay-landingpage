@@ -6,9 +6,9 @@ const AUTH_MODALS = {
     title: "Sign Up to Continue",
     subtitle:
       "Create your account to access secure services, manage transactions, and grow with our platform.",
-    retailerHref: "https://admin.twopay.info/Views/Accounts/Inquirytwopay",
+    // retailerHref: "https://admin.twopay.info/Views/Accounts/Inquirytwopay",
     retailerLabel: "Sign Up as Retailer",
-    customerHref: "https://customertwopay.in",
+    // customerHref: "https://customertwopay.in",
     customerLabel: "Sign Up as Customer",
     footer: "It only takes a minute to get started.",
   },
@@ -16,9 +16,9 @@ const AUTH_MODALS = {
     title: "Welcome Back",
     subtitle:
       "Login to continue managing your services and transactions seamlessly.",
-    retailerHref: "https://admin.twopay.info",
+    // retailerHref: "https://admin.twopay.info",
     retailerLabel: "Login as Retailer",
-    customerHref: "https://customertwopay.in",
+    // customerHref: "https://customertwopay.in",
     customerLabel: "Login as Customer",
     footer: "Don’t have an account? Sign up in seconds.",
   },

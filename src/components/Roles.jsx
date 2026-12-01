@@ -1,42 +1,48 @@
-import { Store, User } from "lucide-react";
+import { ArrowRight, Store, User } from "lucide-react";
+import SectionHeading from "./SectionHeading";
 
 const ROLES = [
   {
     title: "Retailer",
     desc: "Access flight and bus booking services with real-time fares, transparent commissions, and instant payout settlements.",
     icon: Store,
+    // href: "https://admin.twopay.info/Views/Accounts/Inquirytwopay",
+    cta: "Become a Retailer",
   },
   {
     title: "Customer",
     desc: "Book flights and buses securely, receive instant e-tickets, and manage cancellations effortlessly from a single account.",
     icon: User,
+    // href: "https://customertwopay.in",
+    cta: "Start Booking",
   },
 ];
 
 export default function Roles() {
   return (
-    <section className="relative py-28 bg-[#ffffff] overflow-hidden">
-      <div className="absolute -bottom-30 -left-30 w-87.5 h-87.5 bg-[#2FA01C]/10 rounded-full blur-3xl" />
+    <section className="bg-[#eef3f9] py-20 md:py-24">
+      <div className="mx-auto max-w-7xl px-4 sm:px-8">
+        <SectionHeading label="Who it's for" title="Structured Access for" highlight="Every Role" />
 
-      <div className="relative max-w-7xl mx-auto px-6">
-        <h2 className="text-4xl md:text-5xl font-bold text-center text-[#1c3b22] mb-16">
-          <span className="text-[#FA9801]">Structured Access for </span>
-          <span className="text-[#2FA01C]">Every Role</span>
-        </h2>
-
-        <div className="grid md:grid-cols-2 gap-10">
-          {ROLES.map(({ title, desc, icon: Icon }) => (
+        <div className="mx-auto grid max-w-5xl gap-8 md:grid-cols-2">
+          {ROLES.map(({ title, desc, icon: Icon, href, cta }) => (
             <div
               key={title}
-              className="p-8 rounded-3xl bg-[#e6f4ea] shadow-[10px_10px_20px_#c9e7d1,-10px_-10px_20px_#ffffff] border border-[#2FA01C]/20 hover:scale-105 hover:shadow-[0_0_25px_rgba(47,160,28,0.3)] transition-all duration-300 text-center"
+              className="group rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
             >
-              <div className="flex justify-center mb-6 text-[#2FA01C]">
-                <Icon size={32} />
+              <div className="mx-auto mb-6 grid h-16 w-16 place-items-center rounded-2xl bg-navy text-amber transition group-hover:bg-amber group-hover:text-navy">
+                <Icon size={30} />
               </div>
-              <h3 className="text-xl font-semibold text-[#1c3b22] mb-4">
-                {title}
-              </h3>
-              <p className="text-gray-600 leading-relaxed">{desc}</p>
+              <h3 className="mb-3 text-xl font-bold text-navy">{title}</h3>
+              <p className="leading-relaxed text-slate-600">{desc}</p>
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-6 inline-flex items-center gap-2 rounded-full bg-navy px-5 py-2.5 text-sm font-bold text-amber transition hover:bg-navy-light"
+              >
+                {cta} <ArrowRight size={16} />
+              </a>
             </div>
           ))}
         </div>

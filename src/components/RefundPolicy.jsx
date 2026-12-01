@@ -1,4 +1,5 @@
 import { Calendar, Clock4, Wallet } from "lucide-react";
+import SectionHeading from "./SectionHeading";
 
 const REFUND_CARDS = [
   {
@@ -32,47 +33,36 @@ const KEY_POINTS = [
 
 export default function RefundPolicy() {
   return (
-    <section
-      id="refund"
-      className="relative py-32 text-black overflow-hidden"
-    >
-      <div className="max-w-6xl mx-auto px-6">
-        <div className="mb-14">
-          <h2 className="text-4xl md:text-5xl font-bold text-center text-[#1c3b22] mb-5">
-            <span className="text-[#FA9801]">Refund &amp; </span>
-            <span className="text-[#2FA01C]">Cancellation Policy</span>
-          </h2>
-          <p className="text-lg md:text-xl text-gray-700 max-w-4xl mx-auto mb-12 text-center">
-            Applies to all flight and bus bookings made through TwoPay. Final
-            refund terms are governed by the respective airline or bus operator.
-          </p>
-        </div>
+    <section id="refund" className="bg-white py-20 md:py-24">
+      <div className="mx-auto max-w-7xl px-4 sm:px-8">
+        <SectionHeading
+          label="Policy"
+          title="Refund &"
+          highlight="Cancellation Policy"
+          sub="Applies to all flight and bus bookings made through TwoPay. Final refund terms are governed by the respective airline or bus operator."
+        />
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid gap-6 md:grid-cols-3">
           {REFUND_CARDS.map(({ icon: Icon, title, description }) => (
             <div
               key={title}
-              className="text-center px-8 py-6 rounded-3xl shadow-[8px_8px_16px_#c9e7d1,-8px_-8px_16px_#ffffff] bg-white border border-[#2fa01c]/18 hover:shadow-[0_0_22px_rgba(47,160,28,0.2)] transition-shadow duration-300"
+              className="rounded-2xl border border-slate-200 bg-white p-7 text-center shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
             >
-              <span className="inline-block text-[#2FA01C]">
-                <Icon size={30} />
-              </span>
-              <h3 className="text-base font-bold text-[#1c3b22] mt-4 mb-2.5">
-                {title}
-              </h3>
-              <p className="text-sm text-gray-600">{description}</p>
+              <div className="mx-auto grid h-14 w-14 place-items-center rounded-xl bg-amber/20 text-navy">
+                <Icon size={28} />
+              </div>
+              <h3 className="mb-2.5 mt-5 text-lg font-bold text-navy">{title}</h3>
+              <p className="text-sm leading-relaxed text-slate-600">{description}</p>
             </div>
           ))}
         </div>
 
-        <div className="mt-8 px-8 py-6 rounded-3xl shadow-[8px_8px_16px_#c9e7d1,-8px_-8px_16px_#ffffff] bg-white border border-[#2fa01c]/18 hover:shadow-[0_0_22px_rgba(47,160,28,0.2)] transition-shadow duration-300">
-          <h3 className="font-bold text-base text-[#1c3b22]">
-            Key Points to Note
-          </h3>
-          <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4 mt-5">
+        <div className="mt-8 rounded-2xl bg-navy p-7 text-white md:p-9">
+          <h3 className="text-lg font-bold text-amber">Key Points to Note</h3>
+          <ul className="mt-5 grid gap-x-10 gap-y-4 md:grid-cols-2">
             {KEY_POINTS.map((point) => (
-              <li key={point} className="flex gap-2 text-sm text-gray-600">
-                <span className="inline-block w-2 h-2 bg-[#2FA01C] rounded-full shrink-0 mt-2" />{" "}
+              <li key={point} className="flex gap-3 text-sm text-white/85">
+                <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-amber" />
                 {point}
               </li>
             ))}

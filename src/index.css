@@ -1,6 +1,5 @@
 @import "tailwindcss";
 
-/* Brand colours — use as bg-navy, text-amber, border-brand-orange, etc. */
 @theme {
   --color-navy: #0b2545;
   --color-navy-light: #13315c;
@@ -16,4 +15,36 @@ html {
 
 body {
   @apply font-sans text-slate-800 antialiased;
+}
+
+section[id] {
+  scroll-margin-top: 80px;
+}
+
+/* Login / Sign Up popup */
+dialog::backdrop {
+  background: rgb(11 37 69 / 0.55);
+  backdrop-filter: blur(4px);
+}
+
+@utility modal-mobile {
+  &[open] {
+    animation: modal-slide-up 0.3s ease-out;
+  }
+}
+
+@utility modal-desktop {
+  &[open] {
+    animation: modal-zoom-in 0.2s ease-out;
+  }
+}
+
+@keyframes modal-slide-up {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+@keyframes modal-zoom-in {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
 }

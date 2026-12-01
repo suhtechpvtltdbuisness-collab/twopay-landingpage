@@ -12,9 +12,9 @@ import Footer from "./components/Footer";
 
 export default function App() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#e6f4ea]">
-      <div className="grow">
-        <Navbar />
+    <div className="flex min-h-screen flex-col bg-white">
+      <Navbar />
+      <main className="grow">
         <Hero />
         <PopularDestinations />
         <Features />
@@ -24,7 +24,7 @@ export default function App() {
         <RefundPolicy />
         <Terms />
         <Contact />
-      </div>
+      </main>
       <Footer />
     </div>
   );

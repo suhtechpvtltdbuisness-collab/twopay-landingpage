@@ -9,8 +9,8 @@ const FEATURES = [
 
 export default function Features() {
   return (
-    <section className="mx-auto max-w-7xl px-4 py-10 sm:px-8">
-      <div className="grid grid-cols-2 gap-y-6 rounded-2xl bg-white px-4 py-6 shadow-sm lg:grid-cols-4 lg:divide-x lg:divide-slate-200">
+    <section className="mx-auto max-w-7xl px-4 pb-10 pt-8 sm:px-8">
+      <div className="grid grid-cols-2 gap-y-6 rounded-2xl bg-[#eef3f9] px-4 py-6 lg:grid-cols-4 lg:divide-x lg:divide-slate-200">
         {FEATURES.map(({ icon: Icon, title, sub, color, filled }) => (
           <div key={title} className="flex items-center justify-center gap-3">
             <Icon

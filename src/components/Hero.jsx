@@ -1,18 +1,22 @@
-import SearchWidget from "./SearchWidget";
+import { ArrowRight } from "lucide-react";
+
+const HERO_BG = {
+  backgroundImage:
+    'url("/images/hero.jpg"), url("https://images.unsplash.com/photo-1695453463057-aa5d48d9e3d4?auto=format&fit=crop&w=1920&q=75"), linear-gradient(180deg, #123468 0%, #785a8c 35%, #fa9646 55%, #ffc86e 62%, #285082 63%, #0a2850 100%)',
+  backgroundSize: "cover",
+  backgroundPosition: "75% center",
+  backgroundRepeat: "no-repeat",
+};
 
 export default function Hero() {
   return (
     <section className="relative">
-      {/* Background photo + dark-left overlay so the headline stays readable */}
       <div className="relative overflow-hidden bg-navy">
-        <img
-          src="/images/hero.jpg"
-          alt=""
-          className="absolute inset-0 h-full w-full object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-navy/90 via-navy/50 to-transparent" />
+        <div className="absolute inset-0" style={HERO_BG} />
+        <div className="absolute inset-0 bg-gradient-to-r from-navy via-navy/60 to-transparent" />
+        <div className="absolute inset-0 bg-navy/50 md:hidden" />
 
-        <div className="relative mx-auto max-w-7xl px-4 pb-40 pt-12 sm:px-8 md:pb-48 md:pt-16">
+        <div className="relative mx-auto max-w-7xl px-4 pb-32 pt-12 sm:px-8 md:pb-44 md:pt-16">
           <h1 className="text-5xl font-extrabold leading-tight text-white md:text-7xl">
             Go further.
             <br />
@@ -22,18 +26,25 @@ export default function Hero() {
             </span>
           </h1>
           <p className="mt-6 max-w-sm text-lg text-white/90">
-            Book travel and take care of your bills and recharges — all in one
-            place.
+            Book travel and take care of your bills and recharges — all in one place.
           </p>
+          <a
+            href="#destinations"
+            className="mt-8 inline-flex items-center gap-2 rounded-full bg-amber px-7 py-3 font-bold text-navy shadow-lg transition hover:-translate-y-0.5 hover:shadow-xl"
+          >
+            Explore Destinations <ArrowRight size={18} />
+          </a>
         </div>
 
-        {/* Orange swoosh at the bottom-left corner */}
-        <div className="absolute -bottom-10 -left-10 h-24 w-72 -rotate-6 rounded-[50%] bg-brand-orange/90" />
-      </div>
-
-      {/* Search card overlaps the bottom of the hero */}
-      <div id="search" className="relative z-10 mx-auto -mt-32 max-w-7xl scroll-mt-24 px-4 sm:px-8">
-        <SearchWidget />
+        <svg
+          className="absolute bottom-0 left-0 h-20 w-full md:h-28"
+          viewBox="0 0 1440 120"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path d="M0 96 C 260 120 520 118 780 100 C 1040 82 1260 40 1440 0 L1440 120 L0 120 Z" fill="#ffffff" />
+          <path d="M0 78 C 140 96 260 104 380 104 C 260 112 120 112 0 106 Z" fill="#f7931e" />
+        </svg>
       </div>
     </section>
   );
