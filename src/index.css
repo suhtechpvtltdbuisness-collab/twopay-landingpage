@@ -1,22 +1,12 @@
 @import "tailwindcss";
 
 @theme {
-<<<<<<< HEAD
   --color-navy: #0b2545;
   --color-navy-light: #13315c;
   --color-amber: #ffc72c;
   --color-brand-orange: #f7931e;
   --color-brand-green: #2e9e44;
   --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
-=======
-  --color-navy-950: #041833;
-  --color-navy-900: #062348;
-  --color-navy-800: #0b3568;
-  --color-emerald-brand: #157a1c;
-  --color-emerald-dark: #105e15;
-  --color-gold-brand: #f5b727;
-  --color-gold-hover: #e5a514;
->>>>>>> 5eabc6f (updates)
 }
 
 html {
@@ -24,173 +14,17 @@ html {
 }
 
 body {
-<<<<<<< HEAD
   @apply font-sans text-slate-800 antialiased;
 }
 
 section[id] {
   scroll-margin-top: 80px;
-=======
-  background-color: #f4f7fa;
-  color: #062348;
-  -webkit-font-smoothing: antialiased;
-}
-
-button {
-  cursor: pointer;
-}
-
-/* Top scroll progress indicator (progressive enhancement) */
-.scroll-progress {
-  transform-origin: left center;
-  transform: scaleX(0);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: scroll()) {
-    @keyframes growProgress {
-      from {
-        transform: scaleX(0);
-      }
-      to {
-        transform: scaleX(1);
-      }
-    }
-
-    .scroll-progress {
-      animation: growProgress linear both;
-      animation-timeline: scroll(root block);
-    }
-  }
-
-  /* Hero staggered entrance */
-  @keyframes heroFadeUp {
-    from {
-      opacity: 0;
-      transform: translateY(20px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  .hero-enter {
-    animation: heroFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-
-  .hero-enter-delay-1 {
-    animation-delay: 80ms;
-  }
-
-  .hero-enter-delay-2 {
-    animation-delay: 160ms;
-  }
-
-  .hero-enter-delay-3 {
-    animation-delay: 240ms;
-  }
-
-  .hero-enter-delay-4 {
-    animation-delay: 320ms;
-  }
-
-  /* Subtle ambient float for decorative background glows */
-  @keyframes floatSlow {
-    0%,
-    100% {
-      transform: translate3d(0, 0, 0) scale(1);
-    }
-    50% {
-      transform: translate3d(12px, -16px, 0) scale(1.05);
-    }
-  }
-
-  .animate-float-slow {
-    animation: floatSlow 9s ease-in-out infinite;
-  }
-
-  .animate-float-slow-reverse {
-    animation: floatSlow 11s ease-in-out infinite reverse;
-  }
-
-  /* Scroll-driven entry reveal for sections & cards */
-  @supports ((animation-timeline: view()) and (animation-range: entry)) {
-    @keyframes revealUp {
-      from {
-        opacity: 0;
-        transform: translateY(28px) scale(0.98);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    .scroll-reveal {
-      animation: revealUp linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 28%;
-    }
-  }
-
-  /* Modal & drawer entry animations */
-  .modal-desktop {
-    animation: 0.25s cubic-bezier(0.22, 1, 0.36, 1) scaleIn;
-  }
-
-  .modal-mobile {
-    animation: 0.3s cubic-bezier(0.22, 1, 0.36, 1) slideUp;
-  }
-
-  /* Subtle CTA sheen sweep on hover */
-  .btn-shine {
-    position: relative;
-    overflow: hidden;
-  }
-
-  .btn-shine::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      115deg,
-      transparent 20%,
-      rgb(255 255 255 / 0.28) 50%,
-      transparent 80%
-    );
-    transform: translateX(-120%);
-    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-    pointer-events: none;
-  }
-
-  .btn-shine:hover::after {
-    transform: translateX(120%);
-  }
-}
-
-dialog:modal {
-  overscroll-behavior: contain;
->>>>>>> 5eabc6f (updates)
 }
 
 /* Login / Sign Up popup */
 dialog::backdrop {
-<<<<<<< HEAD
   background: rgb(11 37 69 / 0.55);
   backdrop-filter: blur(4px);
-=======
-  overflow: hidden;
-  overscroll-behavior: contain;
-  background-color: rgb(4 24 51 / 0.65);
-  backdrop-filter: blur(6px);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  dialog::backdrop {
-    animation: 0.25s ease-out fadeIn;
-  }
->>>>>>> 5eabc6f (updates)
 }
 
 @utility modal-mobile {
@@ -199,20 +33,9 @@ dialog::backdrop {
   }
 }
 
-<<<<<<< HEAD
 @utility modal-desktop {
   &[open] {
     animation: modal-zoom-in 0.2s ease-out;
-=======
-@keyframes scaleIn {
-  0% {
-    opacity: 0;
-    transform: scale(0.96) translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1) translateY(0);
->>>>>>> 5eabc6f (updates)
   }
 }
 

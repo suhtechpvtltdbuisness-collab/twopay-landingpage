@@ -1,11 +1,6 @@
-<<<<<<< HEAD
 // Footer — saare links page ke sections par le jaate hain
 import { Facebook, Instagram, Youtube, Linkedin, Mail, Phone, MapPin } from "lucide-react";
 import Logo from "./Logo";
-=======
-import { Mail, MapPin, Phone } from "lucide-react";
-import TwoPayLogo from "../assets/TwoPayLogo.png";
->>>>>>> 5eabc6f (updates)
 import { COMPANY_INFO } from "../constants/companyInfo";
 
 const LINKS = [
@@ -38,7 +33,6 @@ const SOCIALS = [
 
 export default function Footer() {
   return (
-<<<<<<< HEAD
     <footer className="relative overflow-hidden bg-navy text-white">
       {/* Top: company info, quick links, contact */}
       <div className="mx-auto grid max-w-7xl gap-10 px-4 pb-10 pt-14 sm:px-8 md:grid-cols-3">
@@ -56,34 +50,11 @@ export default function Footer() {
             </p>
             <p>
               GST No: <span className="text-white/85">{COMPANY_INFO.gst}</span>
-=======
-    <footer className="bg-[#041833] text-slate-300 border-t border-white/10">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
-        <div>
-          <img
-            src={TwoPayLogo}
-            alt="TwoPay Logo"
-            className="h-9 object-contain mb-4"
-          />
-          <p className="text-slate-400 leading-relaxed text-sm">
-            Delivering secure, scalable, and reliable travel booking services
-            for Retailers and Customers across India.
-          </p>
-          <div className="text-slate-400 leading-relaxed text-xs mt-4 space-y-1">
-            <p>
-              <span className="font-semibold text-slate-200">CIN No:</span>{" "}
-              {COMPANY_INFO.cin}
-            </p>
-            <p>
-              <span className="font-semibold text-slate-200">GST No:</span>{" "}
-              {COMPANY_INFO.gst}
->>>>>>> 5eabc6f (updates)
             </p>
           </div>
         </div>
 
         <div>
-<<<<<<< HEAD
           <h4 className="font-bold text-amber">Quick Links</h4>
           <ul className="mt-4 space-y-2.5 text-sm">
             {QUICK_LINKS.map(({ label, href, external }) => (
@@ -92,18 +63,6 @@ export default function Footer() {
                   href={href}
                   {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                   className="text-white/75 transition hover:text-amber"
-=======
-          <h4 className="text-base font-bold text-white mb-4">Quick Links</h4>
-          <ul className="space-y-2.5 text-sm text-slate-400">
-            {QUICK_LINKS.map((link) => (
-              <li key={link.label}>
-                <a
-                  href={link.href}
-                  {...(link.external
-                    ? { target: "_blank", rel: "noopener noreferrer" }
-                    : {})}
-                  className="hover:text-[#f5b727] transition-colors"
->>>>>>> 5eabc6f (updates)
                 >
                   {label}
                 </a>
@@ -112,7 +71,6 @@ export default function Footer() {
           </ul>
         </div>
 
-<<<<<<< HEAD
         <div>
           <h4 className="font-bold text-amber">Contact</h4>
           <ul className="mt-4 space-y-3 text-sm text-white/75">
@@ -162,40 +120,12 @@ export default function Footer() {
                 <Icon size={18} />
               </a>
             ))}
-=======
-        <div className="sm:col-span-2 lg:col-span-1">
-          <h4 className="text-base font-bold text-white mb-4">Contact</h4>
-          <div className="space-y-3 text-sm text-slate-400">
-            <a
-              href={`mailto:${COMPANY_INFO.email}`}
-              className="flex items-center gap-3 hover:text-[#f5b727] transition-colors"
-            >
-              <Mail size={16} className="text-[#f5b727] shrink-0" />
-              <span>{COMPANY_INFO.email}</span>
-            </a>
-            <a
-              href={`tel:${COMPANY_INFO.phoneNo}`}
-              className="flex items-center gap-3 hover:text-[#f5b727] transition-colors"
-            >
-              <Phone size={16} className="text-[#f5b727] shrink-0" />
-              <span>{COMPANY_INFO.showPhoneNo}</span>
-            </a>
-            <div className="flex items-start gap-3">
-              <MapPin size={16} className="text-[#f5b727] shrink-0 mt-0.5" />
-              <span>{COMPANY_INFO.address}</span>
-            </div>
->>>>>>> 5eabc6f (updates)
           </div>
         </div>
       </div>
 
-<<<<<<< HEAD
       <div className="border-t border-white/10 py-3 pb-12 text-center text-xs text-white/70 sm:pb-3">
         © {new Date().getFullYear()} TwoPay Private Limited. All Rights Reserved.
-=======
-      <div className="border-t border-white/10 py-6 px-4 text-center text-xs sm:text-sm text-slate-400">
-        © {new Date().getFullYear()} TwoPay. All Rights Reserved.
->>>>>>> 5eabc6f (updates)
       </div>
 
       <div className="pointer-events-none absolute -bottom-6 -right-10 h-14 w-56 -rotate-12 bg-brand-orange" />
