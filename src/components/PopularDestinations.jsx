@@ -61,7 +61,7 @@ const DESTINATIONS = [
 export default function PopularDestinations() {
   return (
     <section id="destinations" className="scroll-mt-24 bg-[#eef4fb]">
-      <div className="mx-auto max-w-7xl px-4 pt-10 sm:px-8">
+      <div className="mx-auto max-w-7xl px-4 pt-6 sm:px-8 sm:pt-10">
         <h2 className="text-xl font-bold text-navy sm:text-2xl">Popular Destinations in India</h2>
         <span className="mb-5 mt-2 block h-1 w-14 rounded-full bg-amber" />
 

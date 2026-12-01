@@ -10,13 +10,12 @@ const FEATURES = [
 export default function Features() {
   return (
     <section className="bg-[#eef4fb]">
-      <div className="mx-auto max-w-7xl px-4 pb-10 pt-8 sm:px-8">
-        <div className="grid grid-cols-2 gap-y-6 rounded-2xl bg-white px-4 py-6 shadow-sm lg:grid-cols-4 lg:divide-x lg:divide-slate-200">
+      <div className="mx-auto max-w-7xl px-4 pb-0 pt-6 sm:px-8 sm:pt-8 lg:pb-4">
+        <div className="grid grid-cols-2 gap-x-2 gap-y-5 rounded-2xl bg-white px-3 py-5 sm:px-4 sm:py-6 shadow-sm lg:grid-cols-4 lg:divide-x lg:divide-slate-200">
           {FEATURES.map(({ icon: Icon, title, sub, color, filled }) => (
-            <div key={title} className="flex items-center justify-center gap-3">
+            <div key={title} className="flex items-center justify-start gap-2.5 pl-2 sm:justify-center sm:gap-3 sm:pl-0">
               <Icon
-                size={34}
-                className={`${color} shrink-0`}
+                className={`${color} h-7 w-7 shrink-0 sm:h-8 sm:w-8`}
                 {...(filled ? { fill: "currentColor", stroke: "white" } : { strokeWidth: 2.5 })}
               />
               <div>

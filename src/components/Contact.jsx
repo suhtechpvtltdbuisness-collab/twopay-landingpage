@@ -25,7 +25,7 @@ const CARDS = [
 
 export default function Contact() {
   return (
-    <section id="contact" className="bg-[#eef4fb] py-20 md:py-24">
+    <section id="contact" className="bg-[#eef4fb] py-6 sm:py-8 lg:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
         <SectionHeading
           label="Contact"
@@ -34,17 +34,17 @@ export default function Contact() {
           sub="Have questions about our travel booking services or need onboarding support? Our team is here to help you scale securely."
         />
 
-        <div className="grid gap-6 md:grid-cols-3">
-          {CARDS.map(({ icon: Icon, title, text, link }) => (
+        <div className="grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
+          {CARDS.map(({ icon: Icon, title, text, link }, i) => (
             <div
               key={title}
-              className="group flex flex-col rounded-2xl border border-slate-200 bg-white p-8 shadow-sm transition hover:-translate-y-1 hover:border-amber hover:shadow-xl"
+              className={`${i === 2 ? "sm:col-span-2 lg:col-span-1 " : ""}group flex flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 lg:p-8 transition hover:-translate-y-1 hover:border-amber hover:shadow-xl`}
             >
-              <div className="mb-6 grid h-14 w-14 place-items-center rounded-full bg-navy text-amber transition group-hover:bg-amber group-hover:text-navy">
-                <Icon size={26} />
+              <div className="mb-4 grid h-12 w-12 shrink-0 place-items-center rounded-xl sm:h-14 sm:w-14 bg-navy text-amber transition group-hover:bg-amber group-hover:text-navy">
+                <Icon className="h-6 w-6 sm:h-7 sm:w-7" />
               </div>
-              <h3 className="mb-2 text-xl font-bold text-navy">{title}</h3>
-              <p className="mb-5 leading-relaxed text-slate-600">{text}</p>
+              <h3 className="mb-2 text-lg font-bold sm:text-xl text-navy">{title}</h3>
+              <p className="mb-4 text-sm leading-relaxed text-slate-600 sm:mb-5 sm:text-base">{text}</p>
               <a
                 href={link.href}
                 {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}

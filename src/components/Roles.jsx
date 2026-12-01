@@ -20,26 +20,26 @@ const ROLES = [
 
 export default function Roles() {
   return (
-    <section className="bg-[#e1ebf7] py-20 md:py-24">
+    <section className="bg-[#e1ebf7] py-6 sm:py-8 lg:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
         <SectionHeading label="Who it's for" title="Structured Access for" highlight="Every Role" />
 
-        <div className="mx-auto grid max-w-5xl gap-8 md:grid-cols-2">
+        <div className="mx-auto grid max-w-5xl gap-4 sm:gap-6 md:grid-cols-2 lg:gap-8">
           {ROLES.map(({ title, desc, icon: Icon, href, cta }) => (
             <div
               key={title}
-              className="group rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+              className="group rounded-2xl border border-slate-200 bg-white p-5 text-center shadow-sm sm:p-6 lg:p-8 transition duration-300 hover:-translate-y-1 hover:shadow-xl"
             >
-              <div className="mx-auto mb-6 grid h-16 w-16 place-items-center rounded-2xl bg-navy text-amber transition group-hover:bg-amber group-hover:text-navy">
-                <Icon size={30} />
+              <div className="mx-auto mb-4 grid h-12 w-12 shrink-0 place-items-center rounded-xl sm:h-14 sm:w-14 bg-navy sm:mb-5 text-amber transition group-hover:bg-amber group-hover:text-navy">
+                <Icon className="h-6 w-6 sm:h-7 sm:w-7" />
               </div>
-              <h3 className="mb-3 text-xl font-bold text-navy">{title}</h3>
-              <p className="leading-relaxed text-slate-600">{desc}</p>
+              <h3 className="mb-2 text-lg font-bold sm:mb-3 sm:text-xl text-navy">{title}</h3>
+              <p className="text-sm leading-relaxed text-slate-600 sm:text-base">{desc}</p>
               <a
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-6 inline-flex items-center gap-2 rounded-full bg-navy px-5 py-2.5 text-sm font-bold text-amber transition hover:bg-navy-light"
+                className="mt-4 inline-flex items-center gap-2 rounded-full bg-navy px-5 sm:mt-6 py-2.5 text-sm font-bold text-amber transition hover:bg-navy-light"
               >
                 {cta} <ArrowRight size={16} />
               </a>

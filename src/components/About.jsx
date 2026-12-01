@@ -9,11 +9,11 @@ const HIGHLIGHTS = [
 
 export default function About() {
   return (
-    <section id="about" className="relative overflow-hidden bg-navy py-20 md:py-24">
+    <section id="about" className="relative overflow-hidden bg-navy py-6 sm:py-8 lg:py-16">
       <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-amber/10 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-10 -left-10 h-20 w-72 -rotate-6 rounded-[50%] bg-brand-orange/90" />
 
-      <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-8 md:grid-cols-2">
+      <div className="relative mx-auto grid max-w-7xl items-center gap-6 px-4 sm:px-8 md:grid-cols-2 md:gap-8 lg:gap-12">
         <div>
           <SectionHeading
             light
@@ -22,21 +22,21 @@ export default function About() {
             title="Building the Future of"
             highlight="Digital Travel Infrastructure"
           />
-          <p className="-mt-4 text-lg leading-relaxed text-white/80">
+          <p className="-mt-2 text-base leading-relaxed sm:text-lg text-white/80">
             We are a travel-tech solutions provider delivering secure, reliable flight and bus booking
             services. Our ecosystem empowers Retailers and Customers with seamless, compliant, and
             high-performance booking capabilities across India.
           </p>
         </div>
 
-        <div className="grid gap-5">
+        <div className="grid gap-3 sm:gap-4 lg:gap-5">
           {HIGHLIGHTS.map(({ icon: Icon, title, desc }) => (
             <div
               key={title}
-              className="flex items-start gap-4 rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur transition hover:border-amber/60 hover:bg-white/10"
+              className="flex items-start gap-4 rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur sm:p-6 transition hover:border-amber/60 hover:bg-white/10"
             >
-              <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-amber text-navy">
-                <Icon size={24} />
+              <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl sm:h-14 sm:w-14 bg-amber text-navy">
+                <Icon className="h-6 w-6 sm:h-7 sm:w-7" />
               </div>
               <div>
                 <h3 className="mb-1 text-lg font-bold text-white">{title}</h3>

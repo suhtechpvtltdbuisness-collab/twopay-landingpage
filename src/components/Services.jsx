@@ -35,13 +35,13 @@ const SERVICES = [
 function ServiceCard({ service }) {
   const Icon = service.icon;
   return (
-    <div className="group rounded-2xl border border-slate-200 bg-white p-7 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl md:p-9">
+    <div className="group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl sm:p-6 lg:p-9">
       <div className="mb-5 flex items-center gap-4">
-        <div className="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-navy text-amber transition group-hover:bg-amber group-hover:text-navy">
-          <Icon size={28} />
+        <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl sm:h-14 sm:w-14 bg-navy text-amber transition group-hover:bg-amber group-hover:text-navy">
+          <Icon className="h-6 w-6 sm:h-7 sm:w-7" />
         </div>
         <div>
-          <h3 className="text-xl font-bold text-navy">{service.name}</h3>
+          <h3 className="text-lg font-bold text-navy sm:text-xl">{service.name}</h3>
           {service.tag && (
             <p className="mt-1 inline-block rounded-full bg-brand-orange/15 px-2.5 py-0.5 text-[11px] font-bold uppercase text-brand-orange">
               {service.tag}
@@ -50,9 +50,9 @@ function ServiceCard({ service }) {
         </div>
       </div>
 
-      <p className="text-slate-600">{service.detailedInfo}</p>
+      <p className="text-sm text-slate-600 sm:text-base">{service.detailedInfo}</p>
 
-      <ul className="mt-6 flex flex-col gap-3 border-t border-slate-100 pt-6">
+      <ul className="mt-4 flex flex-col gap-3 border-t border-slate-100 pt-4 sm:mt-6 sm:pt-6">
         {service.list.map((item) => (
           <li key={item} className="flex items-start gap-2.5 text-sm text-slate-700">
             <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand-green text-white">
@@ -68,7 +68,7 @@ function ServiceCard({ service }) {
 
 export default function Services() {
   return (
-    <section id="services" className="bg-[#eef4fb] py-20 md:py-24">
+    <section id="services" className="bg-[#eef4fb] py-6 sm:py-8 lg:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
         <SectionHeading
           label="What we offer"
@@ -76,7 +76,7 @@ export default function Services() {
           highlight="Services"
           sub="TwoPay delivers flight and bus booking as ready-to-use platform services, accessible to retailers and customers with fast, reliable payment gateway support."
         />
-        <div className="mx-auto grid max-w-5xl gap-8 md:grid-cols-2">
+        <div className="mx-auto grid max-w-5xl gap-4 sm:gap-6 md:grid-cols-2 lg:gap-8">
           {SERVICES.map((service) => (
             <ServiceCard key={service.name} service={service} />
           ))}

@@ -35,7 +35,7 @@ export default function Footer() {
   return (
     <footer className="relative overflow-hidden bg-navy text-white">
       {/* Top: company info, quick links, contact */}
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 pb-10 pt-14 sm:px-8 md:grid-cols-3">
+      <div className="mx-auto grid max-w-7xl gap-8 px-4 pb-6 pt-8 sm:px-8 sm:pt-10 md:grid-cols-3 md:gap-10">
         <div>
           <Logo className="h-16" />
           <p className="mt-3 text-sm leading-relaxed text-white/70">
