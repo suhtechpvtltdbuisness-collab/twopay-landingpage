@@ -6,20 +6,31 @@ const ROLES = [
     title: "Retailer",
     desc: "Access flight and bus booking services with real-time fares, transparent commissions, and instant payout settlements.",
     icon: Store,
+<<<<<<< HEAD
     // href: "https://admin.twopay.info/Views/Accounts/Inquirytwopay",
     cta: "Become a Retailer",
+=======
+    accent: "text-[#f5b727]",
+    badgeBg: "bg-[#f5b727]/15",
+>>>>>>> 5eabc6f (updates)
   },
   {
     title: "Customer",
     desc: "Book flights and buses securely, receive instant e-tickets, and manage cancellations effortlessly from a single account.",
     icon: User,
+<<<<<<< HEAD
     // href: "https://customertwopay.in",
     cta: "Start Booking",
+=======
+    accent: "text-[#4ade80]",
+    badgeBg: "bg-[#157a1c]/30",
+>>>>>>> 5eabc6f (updates)
   },
 ];
 
 export default function Roles() {
   return (
+<<<<<<< HEAD
     <section className="bg-[#eef3f9] py-20 md:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
         <SectionHeading label="Who it's for" title="Structured Access for" highlight="Every Role" />
@@ -43,6 +54,45 @@ export default function Roles() {
               >
                 {cta} <ArrowRight size={16} />
               </a>
+=======
+    <section
+      id="roles"
+      className="relative py-20 sm:py-24 lg:py-28 bg-gradient-to-br from-[#041833] via-[#062348] to-[#0b3568] text-white overflow-hidden"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-[#157a1c]/20 blur-3xl animate-float-slow"
+      />
+
+      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="scroll-reveal text-center mb-12 sm:mb-16">
+          <span className="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-white/10 text-[#f5b727] mb-3">
+            Built for Everyone
+          </span>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold">
+            Structured Access for{" "}
+            <span className="text-[#f5b727]">Every Role</span>
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+          {ROLES.map(({ title, desc, icon: Icon, accent, badgeBg }) => (
+            <div
+              key={title}
+              className="scroll-reveal group p-7 sm:p-9 rounded-3xl bg-white/6 backdrop-blur-sm border border-white/12 hover:border-[#f5b727]/50 hover:bg-white/10 hover:-translate-y-1.5 transition-all duration-300 text-center"
+            >
+              <div
+                className={`inline-flex p-4 rounded-2xl ${badgeBg} ${accent} group-hover:scale-110 transition-transform duration-300 mb-6`}
+              >
+                <Icon size={32} />
+              </div>
+              <h3 className="text-xl sm:text-2xl font-bold text-white mb-3">
+                {title}
+              </h3>
+              <p className="text-slate-300 leading-relaxed text-sm sm:text-base max-w-md mx-auto">
+                {desc}
+              </p>
+>>>>>>> 5eabc6f (updates)
             </div>
           ))}
         </div>

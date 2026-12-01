@@ -68,16 +68,16 @@ export default function Modal({ isShow, onClose, titleId, children }) {
       ref={dialogRef}
       closedby="any"
       aria-labelledby={titleId}
-      className="m-0 mt-auto sm:m-auto w-full sm:max-w-xl max-w-full rounded-t-3xl sm:rounded-3xl bg-white p-6 sm:p-10 shadow-2xl border-0 modal-mobile sm:modal-desktop"
+      className="m-0 mt-auto sm:m-auto w-full sm:max-w-md max-w-full rounded-t-3xl sm:rounded-3xl bg-white p-6 sm:p-9 shadow-2xl border border-slate-200/80 modal-mobile sm:modal-desktop"
     >
       <div className="relative">
         <button
           type="button"
           onClick={() => dialogRef.current?.close()}
           aria-label="Close modal"
-          className="absolute -top-2 -right-2 sm:-top-6 sm:-right-6 text-gray-500 hover:text-black p-1 rounded-lg transition-colors"
+          className="absolute -top-2 -right-2 sm:-top-4 sm:-right-4 text-slate-400 hover:text-[#062348] hover:bg-slate-100 p-2 rounded-full transition-colors"
         >
-          <X size={22} />
+          <X size={20} />
         </button>
         {children}
       </div>
