@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import Logo from "./Logo";
 import { LoginModal } from "./AuthModals";
-import { BMnemonic } from "./BharatConnect";
 
 // Ye links page ke sections par le jaate hain (same as twopay.info)
 const LINKS = [
@@ -38,9 +37,7 @@ export default function Navbar() {
             ))}
           </nav>
 
-          {/* Bharat Connect rule: the B mnemonic is the clickable entry to bill payment on every page */}
-          <BMnemonic compact className="ml-auto shrink-0 lg:ml-0" />
-
+          {/* The B mnemonic is on the home page content only (Bharat Connect review), not in the menu. */}
           {/* Desktop button */}
           <div className="hidden items-center gap-3 lg:flex">
             <button
@@ -55,7 +52,7 @@ export default function Navbar() {
           {/* Mobile ☰ button */}
           <button
             type="button"
-            className="text-white lg:hidden"
+            className="ml-auto text-white lg:hidden"
             onClick={() => setOpen(!open)}
             aria-label="Toggle menu"
             aria-expanded={open}
