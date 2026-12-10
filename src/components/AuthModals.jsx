@@ -1,13 +1,12 @@
 import { useEffect, useId, useState } from "react";
 import { Store, User, ArrowRight } from "lucide-react";
 import Modal from "./Modal";
+import { CUSTOMER_PORTAL } from "../constants/companyInfo";
 
-// 👉 Saare Login aur Sign Up buttons is link par jaate hain — badalna ho to sirf yahan badaliye
-const SITE_URL = "https://airline-forntend.vercel.app/";
-
+// 👉 Login aur Sign Up ke links — customer portal par. Badalna ho to CUSTOMER_PORTAL (companyInfo.js) badaliye.
 const LINKS = {
-  login: { retailer: SITE_URL, customer: SITE_URL },
-  signup: { retailer: SITE_URL, customer: SITE_URL },
+  login: { retailer: `${CUSTOMER_PORTAL}/partner/login`, customer: `${CUSTOMER_PORTAL}/login` },
+  signup: { retailer: `${CUSTOMER_PORTAL}/partner/signup`, customer: `${CUSTOMER_PORTAL}/login` },
 };
 
 const TEXT = {

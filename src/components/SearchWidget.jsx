@@ -15,6 +15,7 @@ import {
   Wifi,
   ChevronDown,
 } from "lucide-react";
+import { BMnemonic, BharatConnectLogo, CATEGORIES_URL } from "./BharatConnect";
 
 const CITIES = [
   "New Delhi",
@@ -242,34 +243,48 @@ function BusForm() {
   );
 }
 
+// Ids are the Bharat Connect category ids the customer portal uses; labels are the official names.
 const BILL_TYPES = [
-  { id: "mobile", label: "Mobile Recharge", icon: Smartphone, field: "Mobile number" },
+  { id: "mobile-prepaid", label: "Mobile Prepaid", icon: Smartphone, field: "Mobile number" },
   { id: "dth", label: "DTH", icon: Tv, field: "Subscriber ID" },
   { id: "electricity", label: "Electricity", icon: Zap, field: "Consumer number" },
   { id: "gas", label: "Gas", icon: Flame, field: "Customer ID" },
   { id: "water", label: "Water", icon: Droplet, field: "Connection number" },
-  { id: "broadband", label: "Broadband", icon: Wifi, field: "Account number" },
+  { id: "broadband", label: "Broadband Postpaid", icon: Wifi, field: "Account number" },
 ];
 
+// Bills are fetched and paid on the customer portal; this form only takes the customer there.
 function BillsForm() {
-  const [type, setType] = useState("mobile");
+  const [type, setType] = useState("mobile-prepaid");
   const [number, setNumber] = useState("");
   const current = BILL_TYPES.find((b) => b.id === type);
+  const mobile = type === "mobile-prepaid";
 
   const submit = (e) => {
     e.preventDefault();
-    // TODO: hook up your bill-fetch / recharge API here
-    alert(`Fetching ${current.label} bill for ${number}`);
+    window.location.href = `${CATEGORIES_URL}/${type}?number=${encodeURIComponent(number.trim())}`;
   };
 
   return (
     <form onSubmit={submit}>
+      <div className="mb-3 flex items-center justify-between gap-3">
+        <div className="flex items-center gap-3">
+          <BMnemonic className="border border-slate-200" />
+          <div>
+            <p className="text-sm font-bold text-navy">Pay bills with Bharat Connect</p>
+            <a href={CATEGORIES_URL} className="text-xs font-semibold text-brand-orange hover:underline">
+              View all 30 categories →
+            </a>
+          </div>
+        </div>
+        <BharatConnectLogo />
+      </div>
       <div className="mb-3 grid grid-cols-3 gap-2 sm:grid-cols-6">
         {BILL_TYPES.map(({ id, label, icon: Icon }) => (
           <button
             key={id}
             type="button"
-            onClick={() => setType(id)}
+            onClick={() => { setType(id); setNumber(""); }}
             className={`flex flex-col items-center gap-1.5 rounded-xl border px-2 py-3 text-xs font-semibold transition ${
               type === id
                 ? "border-navy bg-navy text-amber"
@@ -285,14 +300,17 @@ function BillsForm() {
         <input
           required
           value={number}
-          onChange={(e) => setNumber(e.target.value)}
+          onChange={(e) => setNumber(mobile ? e.target.value.replace(/\D/g, "") : e.target.value.replace(/[^A-Za-z0-9]/g, ""))}
           placeholder={`Enter ${current.field.toLowerCase()}`}
-          inputMode={type === "mobile" ? "numeric" : "text"}
+          inputMode={mobile ? "numeric" : "text"}
+          maxLength={mobile ? 10 : 30}
+          pattern={mobile ? "[6-9][0-9]{9}" : "[A-Za-z0-9]{3,30}"}
+          title={mobile ? "A 10 digit mobile number" : "3 to 30 letters or digits"}
           className={`${controlCls} placeholder:font-normal placeholder:text-slate-400`}
         />
       </Field>
       <SearchButton icon={FileText}>
-        {type === "mobile" ? "Proceed to Recharge" : "Fetch Bill"}
+        {mobile ? "Proceed to Recharge" : "Fetch Bill"}
       </SearchButton>
     </form>
   );

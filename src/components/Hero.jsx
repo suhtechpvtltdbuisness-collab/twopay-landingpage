@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { CATEGORIES_URL } from "./BharatConnect";
 
 // Online backup of each photo (Unsplash, free license) — used only if the local file is missing
 const photo = (id) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1600&q=70`;
@@ -54,7 +55,7 @@ const SLIDES = [
     yellow: "Earn rewards.",
     text: "Mobile recharges, electricity and gas — instant payments in one click.",
     button: "Pay Bills",
-    href: "#services",
+    href: CATEGORIES_URL,
     local: "/images/slides/04-bills.jpg",
     image: photo("photo-1423784346385-c1d4dac9893a"),
     position: "center",
@@ -84,7 +85,7 @@ const SLIDES = [
     yellow: "Stay connected.",
     text: "Prepaid mobile, DTH and broadband — zero downtime, instant cashback.",
     button: "Recharge Now",
-    href: "#services",
+    href: `${CATEGORIES_URL}/mobile-prepaid`,
     local: "/images/slides/07-recharge.jpg",
     image: photo("photo-1569169507605-f91e088ce91a"),
     position: "center",

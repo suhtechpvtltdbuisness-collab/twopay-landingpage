@@ -7,3 +7,5 @@ export const COMPANY_INFO = {
   cin: "U63122TS2026PTC209303",
   gst: "36AAMCT6658G1ZS",
 };
+// The customer portal, where bills are actually paid (Bharat Connect). Every bill and login link goes here.
+export const CUSTOMER_PORTAL = "https://customer.twopaygo.com";
