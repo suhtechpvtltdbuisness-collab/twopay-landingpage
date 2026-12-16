@@ -83,7 +83,8 @@ export default function Footer() {
               </a>
             </li>
             <li className="flex items-start gap-3">
-              <MapPin size={16} className="mt-0.5 shrink-0 text-amber" /> {COMPANY_INFO.address}
+              <MapPin size={16} className="mt-0.5 shrink-0 text-amber" />
+              <address className="not-italic"><strong className="block">TWOPAY PRIVATE LIMITED</strong>{COMPANY_INFO.address}</address>
             </li>
           </ul>
         </div>

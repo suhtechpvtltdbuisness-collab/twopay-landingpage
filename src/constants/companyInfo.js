@@ -3,7 +3,7 @@ export const COMPANY_INFO = {
   email: "support@twopay.in",
   phoneNo: "+919059789824",
   showPhoneNo: "+91-9059789824",
-  address: "H.No. 14-20-441/A, PLOT NO. 441/A RAJIV GANDHI NAGAR, BORABANDA, HYDERABAD - 500018 (TG)",
+  address: "P. No. 1598, SY No. 341, Safdar Nagar, Moosapet, Balanagar, Hyderabad, Telangana – 500018",
   cin: "U63122TS2026PTC209303",
   gst: "36AAMCT6658G1ZS",
 };
