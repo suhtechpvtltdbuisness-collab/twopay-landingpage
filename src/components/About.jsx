@@ -19,13 +19,18 @@ export default function About() {
             light
             align="left"
             label="About TwoPay"
-            title="Building the Future of"
-            highlight="Digital Travel Infrastructure"
+            title="TwoPay – Your Journey,"
+            highlight="Simplified."
           />
           <p className="-mt-2 text-base leading-relaxed sm:text-lg text-white/80">
-            We are a travel-tech solutions provider delivering secure, reliable flight and bus booking
-            services. Our ecosystem empowers Retailers and Customers with seamless, compliant, and
-            high-performance booking capabilities across India.
+            TwoPay is an innovative online travel booking platform designed to serve both B2B and B2C
+            customers. From domestic and international flights to hotels, buses, railway bookings and
+            holiday packages, TwoPay aims to deliver seamless, secure and affordable travel solutions
+            through a single digital platform.
+          </p>
+          <p className="mt-4 text-base leading-relaxed sm:text-lg text-white/80">
+            Our mission is to empower travellers, travel agents and business partners with smart
+            technology, competitive pricing and convenient booking experiences.
           </p>
         </div>
 
